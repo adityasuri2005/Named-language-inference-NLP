@@ -1,0 +1,16 @@
+# Model weights and training checkpoints (hosted on Drive, see README)
+*.safetensors
+*.bin
+*.pt
+*.pth
+checkpoints/
+final_model/
+
+# Large public dataset files (IndicXNLI)
+*.parquet
+
+# Scratch and backups
+*.bak
+*.bak2
+__pycache__/
+.ipynb_checkpoints/
