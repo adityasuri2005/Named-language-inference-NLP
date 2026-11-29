@@ -1,0 +1,11 @@
+# Versions recorded for the Task 3 run (Google Colab, Tesla T4, 29 Nov 2026)
+transformers==5.22.1
+torch==2.14.1
+
+# Not recorded; a recent release of each should work
+scikit-learn
+pandas
+pyarrow
+datasets
+accelerate
+sentencepiece
