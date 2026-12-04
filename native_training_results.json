@@ -1,0 +1,151 @@
+{
+  "settings": {
+    "model": "ai4bharat/IndicBERTv2-MLM-only",
+    "loaded_from": "Hugging Face hub (fresh pre-trained weights)",
+    "group": "9",
+    "task": "Natural Language Inference, Native Odia",
+    "seed": 42,
+    "learning_rate": 3e-05,
+    "train_batch_size": 32,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.1,
+    "warmup_steps": 14,
+    "max_epochs": 6,
+    "early_stopping_patience_evaluations": 3,
+    "evaluation_and_checkpoint_every_steps": 12,
+    "steps_per_epoch_used_for_schedule": 24,
+    "same_settings_as_task1": "yes: lr 3e-5, batch 32, 6 epochs, wd 0.01, 10% warmup, max len 128, AdamW, seed 42, fp16, eval every half epoch, patience 3, selection by validation accuracy",
+    "max_seq_len": 128,
+    "fp16": true,
+    "optimizer": "AdamW (Trainer default)",
+    "model_selection": "validation accuracy only (validation carved from the training file, grouped by premise)",
+    "val_fraction_of_premises": 0.1
+  },
+  "data": {
+    "train_file": "native_train.jsonl",
+    "test_file": "03_nli_groups_3_9_updated.jsonl",
+    "training_file_rows": 870,
+    "train_rows": 783,
+    "train_premises": 261,
+    "train_label_distribution": {
+      "entailment": 261,
+      "neutral": 261,
+      "contradiction": 261
+    },
+    "validation_rows": 87,
+    "validation_premises": 29,
+    "validation_label_distribution": {
+      "entailment": 29,
+      "neutral": 29,
+      "contradiction": 29
+    },
+    "test_rows": 264,
+    "test_label_distribution": {
+      "entailment": 88,
+      "neutral": 88,
+      "contradiction": 88
+    }
+  },
+  "training": {
+    "epochs_run": 6.0,
+    "best_epoch": 4.8,
+    "best_checkpoint": "/content/native_nli_run/checkpoints/checkpoint-120",
+    "best_validation_accuracy_pct": 94.25287356321839,
+    "best_model_reload_verified": true,
+    "validation_history": [
+      {
+        "epoch": 0.48,
+        "step": 12,
+        "val_accuracy": 0.3333333333333333
+      },
+      {
+        "epoch": 0.96,
+        "step": 24,
+        "val_accuracy": 0.3333333333333333
+      },
+      {
+        "epoch": 1.44,
+        "step": 36,
+        "val_accuracy": 0.3793103448275862
+      },
+      {
+        "epoch": 1.92,
+        "step": 48,
+        "val_accuracy": 0.8390804597701149
+      },
+      {
+        "epoch": 2.4,
+        "step": 60,
+        "val_accuracy": 0.9080459770114943
+      },
+      {
+        "epoch": 2.88,
+        "step": 72,
+        "val_accuracy": 0.896551724137931
+      },
+      {
+        "epoch": 3.36,
+        "step": 84,
+        "val_accuracy": 0.9080459770114943
+      },
+      {
+        "epoch": 3.84,
+        "step": 96,
+        "val_accuracy": 0.9310344827586207
+      },
+      {
+        "epoch": 4.32,
+        "step": 108,
+        "val_accuracy": 0.9080459770114943
+      },
+      {
+        "epoch": 4.8,
+        "step": 120,
+        "val_accuracy": 0.9425287356321839
+      },
+      {
+        "epoch": 5.28,
+        "step": 132,
+        "val_accuracy": 0.9425287356321839
+      },
+      {
+        "epoch": 5.76,
+        "step": 144,
+        "val_accuracy": 0.9425287356321839
+      },
+      {
+        "epoch": 6.0,
+        "step": 150,
+        "val_accuracy": 0.9425287356321839
+      }
+    ],
+    "train_seconds": 238.6
+  },
+  "test": {
+    "accuracy_pct": 76.51515151515152,
+    "macro_f1_pct": 74.64798162397125,
+    "classification_report": "               precision    recall  f1-score   support\n\n   entailment     0.8478    0.4432    0.5821        88\n      neutral     0.6967    0.9659    0.8095        88\ncontradiction     0.8125    0.8864    0.8478        88\n\n     accuracy                         0.7652       264\n    macro avg     0.7857    0.7652    0.7465       264\n weighted avg     0.7857    0.7652    0.7465       264\n",
+    "confusion_matrix": [
+      [
+        39,
+        32,
+        17
+      ],
+      [
+        2,
+        85,
+        1
+      ],
+      [
+        5,
+        5,
+        78
+      ]
+    ],
+    "confusion_matrix_order": [
+      "entailment",
+      "neutral",
+      "contradiction"
+    ]
+  }
+}
